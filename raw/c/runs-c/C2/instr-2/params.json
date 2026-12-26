@@ -1,0 +1,2 @@
+{"cond":"C2","rep":2,"unit":"hlab-cpu-C2-2","quota_property":"-p CPUQuota=30%","rate":100,"duration_s":40,
+ "work_ms":5,"workers":2,"hr_window_s":20,"hr_delay_s":12,"start_utc":"2026-12-26T19:24:52Z"}

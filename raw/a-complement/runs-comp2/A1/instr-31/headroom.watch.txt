@@ -1,0 +1,107 @@
+headroom review 20261226T185450Z-374e
+hlab-a · Debian GNU/Linux 13 (trixie) · kernel 6.12.122+deb13-cloud-amd64 · 4 CPU · 3.8 GiB · kvm guest · cgroup v2
+2026-12-26T18:54:51Z · 29.9s observation window, 31 samples
+focus: port 8080
+Running as root: full inspection
+
+Summary: 3 PROBABLE · 2 RISK · 2 LIMITED · 24 OK  (11 not applicable)
+
+── FD 
+  ▲ [RISK] python3 (pid 4267) capped at 1,024 open files  FD-002
+      This process serves network traffic but can hold at most this many sockets and files at
+      once. It is not necessarily saturated now; it will fail with EMFILE under a connection
+      burst.
+      soft limit: 1,024  [/proc/<pid>/limits]
+      hard limit: 524,288  [/proc/<pid>/limits]
+      open descriptors now: 4  [/proc/<pid>/fd]
+      kernel per-process ceiling (fs.nr_open): 1,073,741,816  [/proc/sys/fs/nr_open]
+      systemd DefaultLimitNOFILE (built-in): 1,024:524,288  [systemd default]
+      ℹ [INFO] 1024 is systemd's built-in DefaultLimitNOFILE soft value; the unit does not
+               override it.
+      → remediation steps: headroom plan <review>
+  ✓ [OK] python3: 4 open files of 1,024 (0%)  FD-001
+  ✓ [OK] 896 system file handles allocated (fs.file-max effectively unlimited)  FD-004
+
+── NET 
+  ✗ [PROBABLE] TCP accept queue drops: +1,490 (49.7/s); no listener caught with a full queue  NET-001
+      The kernel dropped connection attempts because an accept queue was full, but the queue
+      snapshots did not catch which socket. Bursts shorter than the sampling interval are
+      common; a longer `headroom watch` with a shorter --interval narrows it down.
+      ListenOverflows: +1,490 (49.7/s)  [/proc/net/netstat]
+      ListenDrops: +1,490 (49.7/s)  [/proc/net/netstat]
+      127.0.0.1:8080 queue/backlog: peak 57 / 64  [inet_diag]
+      ℹ [INFO] Counters are host-wide; the drops may belong to a socket outside the requested
+               focus.
+  ✗ [PROBABLE] :8080 accept queue 89% full  NET-002
+      Connections are waiting to be accepted; the application is falling behind the arrival
+      rate.
+      accept queue now (Recv-Q): 36  [inet_diag]
+      effective backlog (Send-Q): 64  [inet_diag]
+  ✗ [PROBABLE] SYN cookies sent 97 times  NET-003
+      The SYN queue overflowed and the kernel fell back to SYN cookies. Legitimate bursts are
+      served, but this indicates either an attack or an undersized SYN/accept queue.
+      TCPReqQFullDrop: +0  [/proc/net/netstat]
+      TCPReqQFullDoCookies: +97  [/proc/net/netstat]
+      net.ipv4.tcp_max_syn_backlog: 256  [/proc/sys/net/ipv4/tcp_max_syn_backlog]
+  ✓ [OK] Ephemeral ports: busiest destination uses 0% of 28,232 ports  NET-005
+  ✓ [OK] TCP socket memory: no pressure observed  NET-006
+
+── NIC 
+  ✓ [OK] Softnet: no backlog drops  NIC-001
+  ✓ [OK] NET_RX spread: busiest CPU handles 45% (383/s)  NIC-002
+  ✓ [OK] enp0s2: no drops or errors  NIC-003
+  ✓ [OK] enp0s2 uses virtio_net  NIC-004
+
+── CPU 
+  ✓ [OK] CPU pressure: tasks waited for CPU 0.2% of the time  CPU-002
+  ✓ [OK] Host CPU 1% busy over 29.9s  CPU-003
+
+── MEM 
+  ✓ [OK] Memory: no pressure observed  MEM-001
+  ✓ [OK] No OOM kills during the window  MEM-002
+
+── IO 
+  ▲ [RISK] I/O pressure: some tasks stalled on I/O 10.1% of the time  IO-001
+      Tasks are waiting on storage. On a VM or network volume, the provider's IOPS/throughput
+      cap is a common cause and is only visible outside the guest.
+      psi io some: 10.1%  [/proc/pressure/io]
+      psi io full: 10.0%  [/proc/pressure/io]
+  ✓ [OK] vda: 10% busy, 35.8 ms/IO  IO-001
+  ✓ [OK] vdb: 0% busy, 0.0 ms/IO  IO-001
+  ✓ [OK] vda: scheduler none (rotational)  IO-002
+  ✓ [OK] vdb: scheduler none (rotational)  IO-002
+  ✓ [OK] 2 data filesystems use relatime/noatime  IO-003
+  ✓ [OK] /: 10% space used  IO-004
+  ✓ [OK] /boot/efi: 7% space used  IO-004
+  ✓ [OK] No filesystem fills within 24 hours  IO-005
+
+── LOG 
+  ⚠ [LIMITED] /: 12 unrotated log(s) idle during a 29.9s window  LOG-001
+      /var/log/cloud-init.log: 277.3 KiB (+0 B in window)  [no rotation found]
+      /var/log/cloud-init-output.log: 9.3 KiB (+0 B in window)  [no rotation found]
+      … 6 more (use --verbose)
+      ℹ [INFO] 4 more unrotated log(s) on /
+      ℹ [INFO] Rotation looked for: container log limits, 0 logrotate rule(s) (logrotate not
+               scheduled), 16 cron/timer job(s), cron not running, and rotated copies from the
+               last 7 days. A job that rotates a log without naming its path is not seen.
+  ✓ [OK] Journal limits fit the filesystem  LOG-003
+  ✓ [OK] No significant deleted files held open  LOG-004
+
+── VIRT 
+  ⚠ [LIMITED] Virtual machine (kvm): some limits live on the hypervisor  VIRT-003
+      detected via: DMI: QEMU / Standard PC (Q35 + ICH9, 2009)  [DMI/CPUID/cgroup]
+      ℹ [INFO] vCPU overcommit / CPU-ready time and CPU limits or reservations
+      ℹ [INFO] Memory ballooning, host swapping and memory limits
+      ℹ [INFO] Physical NIC errors, link speed and provider bandwidth/packet-rate caps
+      ℹ [INFO] Datastore / volume IOPS and throughput caps
+      ℹ [INFO] Host BIOS power profile and CPU frequency policy
+  ✓ [OK] Hypervisor steal 0.4%  VIRT-001
+  ✓ [OK] Clocksource kvm-clock  VIRT-002
+
+headroom overhead: 218ms CPU over 30s wall (0.73% of one core), RSS 5.2 MiB, peak 5.3 MiB
+Saved review 20261226T185450Z-374e.
+Next: headroom plan 20261226T185450Z-374e   (copy-paste remediation blueprint)
+      headroom review show 20261226T185450Z-374e --verbose | --json [--redact]
+
+headroom reports what it measured. It does not replace capacity planning or a review by an SRE.
+Unobserved is not healthy: [PERM] and [LIMITED] lines are blind spots, not passes.

@@ -1,0 +1,161 @@
+2026-12-26T17:29:51Z clean rep=1 order=A0 A1 A2 R A3
+2026-12-26T17:29:51Z guard mem_avail_mib=9507 disk_free_gb=22
+done A0 clean-1
+2026-12-26T17:30:54Z ok A0 clean-1
+2026-12-26T17:30:59Z guard mem_avail_mib=9491 disk_free_gb=25
+done A1 clean-1
+2026-12-26T17:32:11Z ok A1 clean-1
+2026-12-26T17:32:16Z guard mem_avail_mib=9323 disk_free_gb=24
+done A2 clean-1
+2026-12-26T17:33:27Z ok A2 clean-1
+2026-12-26T17:33:32Z guard mem_avail_mib=9327 disk_free_gb=24
+done R clean-1
+2026-12-26T17:34:36Z ok R clean-1
+2026-12-26T17:34:41Z guard mem_avail_mib=9361 disk_free_gb=24
+done A3 clean-1
+2026-12-26T17:35:54Z ok A3 clean-1
+2026-12-26T17:35:59Z clean rep=2 order=A2 A1 R A0 A3
+2026-12-26T17:35:59Z guard mem_avail_mib=9421 disk_free_gb=24
+done A2 clean-2
+2026-12-26T17:37:10Z ok A2 clean-2
+2026-12-26T17:37:15Z guard mem_avail_mib=9476 disk_free_gb=24
+done A1 clean-2
+2026-12-26T17:38:25Z ok A1 clean-2
+2026-12-26T17:38:30Z guard mem_avail_mib=9469 disk_free_gb=24
+done R clean-2
+2026-12-26T17:39:34Z ok R clean-2
+2026-12-26T17:39:39Z guard mem_avail_mib=5865 disk_free_gb=24
+done A0 clean-2
+2026-12-26T17:40:42Z ok A0 clean-2
+2026-12-26T17:40:47Z guard mem_avail_mib=6491 disk_free_gb=24
+done A3 clean-2
+2026-12-26T17:42:01Z ok A3 clean-2
+2026-12-26T17:42:06Z clean rep=3 order=R A2 A1 A3 A0
+2026-12-26T17:42:06Z guard mem_avail_mib=6610 disk_free_gb=24
+done R clean-3
+2026-12-26T17:43:09Z ok R clean-3
+2026-12-26T17:43:14Z guard mem_avail_mib=6544 disk_free_gb=24
+done A2 clean-3
+2026-12-26T17:44:26Z ok A2 clean-3
+2026-12-26T17:44:31Z guard mem_avail_mib=5685 disk_free_gb=24
+done A1 clean-3
+2026-12-26T17:45:42Z ok A1 clean-3
+2026-12-26T17:45:47Z guard mem_avail_mib=5885 disk_free_gb=24
+done A3 clean-3
+2026-12-26T17:47:01Z ok A3 clean-3
+2026-12-26T17:47:06Z guard mem_avail_mib=6401 disk_free_gb=24
+done A0 clean-3
+2026-12-26T17:48:09Z ok A0 clean-3
+2026-12-26T17:48:14Z clean rep=4 order=A2 R A3 A0 A1
+2026-12-26T17:48:14Z guard mem_avail_mib=6452 disk_free_gb=24
+done A2 clean-4
+2026-12-26T17:49:25Z ok A2 clean-4
+2026-12-26T17:49:30Z guard mem_avail_mib=6020 disk_free_gb=24
+done R clean-4
+2026-12-26T17:50:33Z ok R clean-4
+2026-12-26T17:50:38Z guard mem_avail_mib=5785 disk_free_gb=24
+done A3 clean-4
+2026-12-26T17:51:52Z ok A3 clean-4
+2026-12-26T17:51:57Z guard mem_avail_mib=6645 disk_free_gb=25
+done A0 clean-4
+2026-12-26T17:53:00Z ok A0 clean-4
+2026-12-26T17:53:05Z guard mem_avail_mib=6755 disk_free_gb=25
+done A1 clean-4
+2026-12-26T17:54:17Z ok A1 clean-4
+2026-12-26T17:54:22Z clean rep=5 order=A3 A2 A0 R A1
+2026-12-26T17:54:22Z guard mem_avail_mib=6252 disk_free_gb=25
+done A3 clean-5
+2026-12-26T17:55:35Z ok A3 clean-5
+2026-12-26T17:55:40Z guard mem_avail_mib=6356 disk_free_gb=25
+done A2 clean-5
+2026-12-26T17:56:51Z ok A2 clean-5
+2026-12-26T17:56:56Z guard mem_avail_mib=6575 disk_free_gb=24
+done A0 clean-5
+2026-12-26T17:57:58Z ok A0 clean-5
+2026-12-26T17:58:03Z guard mem_avail_mib=5903 disk_free_gb=24
+done R clean-5
+2026-12-26T17:59:07Z ok R clean-5
+2026-12-26T17:59:12Z guard mem_avail_mib=6259 disk_free_gb=24
+done A1 clean-5
+2026-12-26T18:00:24Z ok A1 clean-5
+2026-12-26T18:00:29Z instr rep=1 order=A0 A1 A2 R A3
+2026-12-26T18:00:29Z guard mem_avail_mib=6218 disk_free_gb=24
+done A0 instr-1
+2026-12-26T18:01:32Z ok A0 instr-1
+2026-12-26T18:01:37Z guard mem_avail_mib=6085 disk_free_gb=24
+done A1 instr-1
+2026-12-26T18:02:49Z ok A1 instr-1
+2026-12-26T18:02:54Z guard mem_avail_mib=5618 disk_free_gb=24
+done A2 instr-1
+2026-12-26T18:04:28Z ok A2 instr-1
+2026-12-26T18:04:33Z guard mem_avail_mib=5686 disk_free_gb=22
+done R instr-1
+2026-12-26T18:05:37Z ok R instr-1
+2026-12-26T18:05:42Z guard mem_avail_mib=6169 disk_free_gb=21
+done A3 instr-1
+2026-12-26T18:06:55Z ok A3 instr-1
+2026-12-26T18:07:00Z instr rep=2 order=A2 A1 R A0 A3
+2026-12-26T18:07:00Z guard mem_avail_mib=5843 disk_free_gb=23
+done A2 instr-2
+2026-12-26T18:09:13Z ok A2 instr-2
+2026-12-26T18:09:18Z guard mem_avail_mib=9749 disk_free_gb=21
+done A1 instr-2
+2026-12-26T18:10:28Z ok A1 instr-2
+2026-12-26T18:10:33Z guard mem_avail_mib=9677 disk_free_gb=21
+done R instr-2
+2026-12-26T18:11:36Z ok R instr-2
+2026-12-26T18:11:41Z guard mem_avail_mib=9606 disk_free_gb=21
+done A0 instr-2
+2026-12-26T18:12:45Z ok A0 instr-2
+2026-12-26T18:12:50Z guard mem_avail_mib=9695 disk_free_gb=21
+done A3 instr-2
+2026-12-26T18:14:03Z ok A3 instr-2
+2026-12-26T18:14:09Z instr rep=3 order=R A2 A1 A3 A0
+2026-12-26T18:14:09Z guard mem_avail_mib=9617 disk_free_gb=24
+done R instr-3
+2026-12-26T18:15:12Z ok R instr-3
+2026-12-26T18:15:17Z guard mem_avail_mib=9540 disk_free_gb=22
+done A2 instr-3
+2026-12-26T18:16:30Z ok A2 instr-3
+2026-12-26T18:16:35Z guard mem_avail_mib=9635 disk_free_gb=21
+done A1 instr-3
+2026-12-26T18:17:44Z ok A1 instr-3
+2026-12-26T18:17:49Z guard mem_avail_mib=9807 disk_free_gb=21
+done A3 instr-3
+2026-12-26T18:19:03Z ok A3 instr-3
+2026-12-26T18:19:08Z guard mem_avail_mib=9760 disk_free_gb=21
+done A0 instr-3
+2026-12-26T18:20:11Z ok A0 instr-3
+2026-12-26T18:20:16Z instr rep=4 order=A2 R A3 A0 A1
+2026-12-26T18:20:16Z guard mem_avail_mib=9604 disk_free_gb=21
+done A2 instr-4
+2026-12-26T18:21:25Z ok A2 instr-4
+2026-12-26T18:21:30Z guard mem_avail_mib=9649 disk_free_gb=22
+done R instr-4
+2026-12-26T18:23:02Z ok R instr-4
+2026-12-26T18:23:07Z guard mem_avail_mib=9412 disk_free_gb=21
+done A3 instr-4
+2026-12-26T18:24:21Z ok A3 instr-4
+2026-12-26T18:24:26Z guard mem_avail_mib=8987 disk_free_gb=21
+done A0 instr-4
+2026-12-26T18:25:29Z ok A0 instr-4
+2026-12-26T18:25:34Z guard mem_avail_mib=9695 disk_free_gb=21
+done A1 instr-4
+2026-12-26T18:26:46Z ok A1 instr-4
+2026-12-26T18:26:51Z instr rep=5 order=A3 A2 A0 R A1
+2026-12-26T18:26:51Z guard mem_avail_mib=9660 disk_free_gb=21
+done A3 instr-5
+2026-12-26T18:28:05Z ok A3 instr-5
+2026-12-26T18:28:10Z guard mem_avail_mib=9863 disk_free_gb=24
+done A2 instr-5
+2026-12-26T18:29:21Z ok A2 instr-5
+2026-12-26T18:29:26Z guard mem_avail_mib=9867 disk_free_gb=24
+done A0 instr-5
+2026-12-26T18:30:28Z ok A0 instr-5
+2026-12-26T18:30:34Z guard mem_avail_mib=9909 disk_free_gb=24
+done R instr-5
+2026-12-26T18:31:37Z ok R instr-5
+2026-12-26T18:31:42Z guard mem_avail_mib=9882 disk_free_gb=24
+done A1 instr-5
+2026-12-26T18:32:50Z ok A1 instr-5
+2026-12-26T18:32:55Z campaign finished

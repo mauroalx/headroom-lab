@@ -1,0 +1,40 @@
+2026-12-26T19:20:08Z rep=1 order=C0 C1 R C2
+2026-12-26T19:20:08Z host_io_psi some avg10=11.33 avg60=23.49 avg300=18.47 total=10878831656 mem_avail_mib=9700
+done C0 instr-1
+2026-12-26T19:20:50Z ok C0 1
+2026-12-26T19:20:53Z host_io_psi some avg10=0.72 avg60=11.79 avg300=16.05 total=10879654218 mem_avail_mib=9609
+done C1 instr-1
+2026-12-26T19:21:36Z ok C1 1
+2026-12-26T19:21:39Z host_io_psi some avg10=0.43 avg60=5.66 avg300=13.75 total=10879928321 mem_avail_mib=9831
+done R instr-1
+2026-12-26T19:22:22Z ok R 1
+2026-12-26T19:22:25Z host_io_psi some avg10=0.43 avg60=3.44 avg300=12.04 total=10880791004 mem_avail_mib=8721
+done C2 instr-1
+2026-12-26T19:23:18Z ok C2 1
+2026-12-26T19:23:21Z rep=2 order=C0 R C2 C1
+2026-12-26T19:23:21Z host_io_psi some avg10=0.28 avg60=1.44 avg300=9.95 total=10880902556 mem_avail_mib=8488
+done C0 instr-2
+2026-12-26T19:24:03Z ok C0 2
+2026-12-26T19:24:06Z host_io_psi some avg10=0.07 avg60=0.85 avg300=8.55 total=10881206926 mem_avail_mib=8476
+done R instr-2
+2026-12-26T19:24:49Z ok R 2
+2026-12-26T19:24:52Z host_io_psi some avg10=1.27 avg60=0.81 avg300=7.40 total=10881609744 mem_avail_mib=8564
+done C2 instr-2
+2026-12-26T19:25:45Z ok C2 2
+2026-12-26T19:25:48Z host_io_psi some avg10=0.06 avg60=0.53 avg300=6.17 total=10881973111 mem_avail_mib=8781
+done C1 instr-2
+2026-12-26T19:26:31Z ok C1 2
+2026-12-26T19:26:34Z rep=3 order=C1 C0 C2 R
+2026-12-26T19:26:34Z host_io_psi some avg10=0.08 avg60=0.29 avg300=5.28 total=10882110057 mem_avail_mib=8682
+done C1 instr-3
+2026-12-26T19:27:17Z ok C1 3
+2026-12-26T19:27:20Z host_io_psi some avg10=0.00 avg60=0.16 avg300=4.52 total=10882208506 mem_avail_mib=8768
+done C0 instr-3
+2026-12-26T19:28:03Z ok C0 3
+2026-12-26T19:28:06Z host_io_psi some avg10=0.00 avg60=0.07 avg300=3.85 total=10882244017 mem_avail_mib=8795
+done C2 instr-3
+2026-12-26T19:28:59Z ok C2 3
+2026-12-26T19:29:02Z host_io_psi some avg10=0.06 avg60=0.08 avg300=3.19 total=10882348149 mem_avail_mib=8709
+done R instr-3
+2026-12-26T19:29:45Z ok R 3
+2026-12-26T19:29:48Z campaign finished

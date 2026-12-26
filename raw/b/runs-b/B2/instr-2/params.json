@@ -1,0 +1,2 @@
+{"cond":"B2","rep":2,"unit":"hlab-fd-B2-2","limit_property":"-p LimitNOFILE=65536","load":1,
+ "conns":1500,"rate":100,"hold_until_s":45,"backlog":1024,"start_utc":"2026-12-26T19:09:03Z"}

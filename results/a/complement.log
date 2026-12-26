@@ -1,0 +1,25 @@
+2026-12-26T18:39:33Z host_io_psi some avg10=2.16 avg60=15.74 avg300=15.99 total=10303515802 mem_avail_mib=6512 disk_free_gb=21
+done A2 rerun-2
+2026-12-26T18:40:43Z ok A2 rerun-2 inspect
+2026-12-26T18:40:48Z host_io_psi some avg10=0.07 avg60=4.62 avg300=12.39 total=10303984848 mem_avail_mib=5793 disk_free_gb=21
+done R rerun-4
+2026-12-26T18:41:52Z ok R rerun-4 inspect
+2026-12-26T18:41:57Z host_io_psi some avg10=0.07 avg60=1.59 avg300=9.83 total=10304200041 mem_avail_mib=6080 disk_free_gb=21
+done A1 watch-1
+2026-12-26T18:43:05Z ok A1 watch-1 watch
+2026-12-26T18:43:10Z host_io_psi some avg10=0.39 avg60=0.64 avg300=7.67 total=10304430599 mem_avail_mib=6215 disk_free_gb=21
+done A2 watch-1
+2026-12-26T18:44:22Z ok A2 watch-1 watch
+2026-12-26T18:44:27Z host_io_psi some avg10=60.31 avg60=29.49 avg300=13.66 total=10330264810 mem_avail_mib=5722 disk_free_gb=23
+done A1 watch-2
+2026-12-26T18:45:37Z ok A1 watch-2 watch
+2026-12-26T18:45:42Z host_io_psi some avg10=40.24 avg60=44.18 avg300=22.30 total=10368552089 mem_avail_mib=5869 disk_free_gb=21
+done A2 watch-2
+2026-12-26T18:46:54Z ok A2 watch-2 watch
+2026-12-26T18:46:59Z host_io_psi some avg10=3.24 avg60=26.97 avg300=23.05 total=10389296641 mem_avail_mib=6130 disk_free_gb=21
+done A1 watch-3
+2026-12-26T18:48:09Z ok A1 watch-3 watch
+2026-12-26T18:48:14Z host_io_psi some avg10=0.15 avg60=7.68 avg300=17.77 total=10389659769 mem_avail_mib=6280 disk_free_gb=21
+done A2 watch-3
+2026-12-26T18:49:25Z ok A2 watch-3 watch
+2026-12-26T18:49:30Z complement finished

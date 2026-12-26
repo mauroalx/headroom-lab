@@ -1,0 +1,19 @@
+## t 1798313105.952258626
+## cpu.stat
+usage_usec 3510477
+user_usec 1526968
+system_usec 1983509
+nice_usec 0
+nr_periods 118
+nr_throttled 116
+throttled_usec 19312384
+nr_bursts 0
+burst_usec 0
+## cpu.pressure
+some avg10=54.56 avg60=13.43 avg300=2.96 total=9683851
+full avg10=54.49 avg60=13.40 avg300=2.95 total=9681723
+## host_pressure_cpu
+some avg10=54.74 avg60=21.55 avg300=15.68 total=96005972
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+## proc_stat_cpu
+cpu  9938 0 11504 1021992 50785 0 1439 2341 0 0

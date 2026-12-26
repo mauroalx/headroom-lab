@@ -1,0 +1,25 @@
+{
+ "common": {
+  "latency": "ms from the attempt's scheduled start to the server's first byte",
+  "p50_ms/p90_ms/p99_ms": "over all attempts; failures right-censored at 10 s; 'inf' = quantile among failures",
+  "served_10s": "attempts whose first byte arrived within the 10 s client timeout",
+  "served_1s_pct": "percent of all attempts served within 1 s",
+  "hr_window_start_s/end_s": "headroom observation window, seconds after the server started (load starts ~1 s after)",
+  "vm_cpu_busy_pct": "mean of mpstat 'all' busy (100 - %idle) over the run, 4 vCPUs"
+ },
+ "A": {
+  "listen_overflows_events": "delta of TcpExtListenOverflows over the run; per network namespace; counts drop events (retransmissions count again), not connections",
+  "workload": "bursty = 80 connections every 1 s; steady = 300/s evenly spaced; compare within a group only",
+  "valid_for_scoring": "instrumented runs; 'no' runs are kept and excluded with the reason given"
+ },
+ "B": {
+  "accept_emfile_count": "accept() calls that failed with EMFILE (server retries every 50 ms)",
+  "fdNNN_test_process": "headroom outcome for the test server process only"
+ },
+ "C": {
+  "window_*": "over the 20 s headroom window (+12 s..+32 s of the load); client columns cover all 4,000 requests",
+  "window_cg_cpus": "CPUs used by the service cgroup",
+  "window_thr_pct": "nr_throttled / nr_periods, percent",
+  "window_host_psi_some_pct": "system-wide /proc/pressure/cpu 'some' inside the VM"
+ }
+}

@@ -1,0 +1,13 @@
+2026-12-26T18:50:26Z host_io_psi some avg10=0.00 avg60=1.09 avg300=11.49 total=10390674684 mem_avail_mib=5902
+done A2 instr-12
+2026-12-26T18:51:38Z ok A2 instr-12 inspect
+2026-12-26T18:51:43Z host_io_psi some avg10=0.00 avg60=0.30 avg300=8.84 total=10390749892 mem_avail_mib=5675
+done R instr-14
+2026-12-26T18:53:10Z ok R instr-14 inspect
+2026-12-26T18:54:27Z host_io_psi some avg10=3.66 avg60=25.47 avg300=20.36 total=10452220497 mem_avail_mib=9850
+done A1 instr-31
+2026-12-26T18:55:38Z ok A1 instr-31 watch
+2026-12-26T18:57:14Z host_io_psi some avg10=42.70 avg60=51.14 avg300=33.89 total=10536502510 mem_avail_mib=9837
+done A2 instr-31
+2026-12-26T18:58:25Z ok A2 instr-31 watch
+2026-12-26T18:58:30Z complement2 finished

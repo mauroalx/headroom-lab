@@ -1,0 +1,30 @@
+## kernel
+Linux hlab-a 6.12.122+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64 GNU/Linux
+## os
+Debian GNU/Linux 13 (trixie)
+## cpu
+CPU(s):                                  4
+Model name:                              13th Gen Intel(R) Core(TM) i5-13500T
+Hypervisor vendor:                       KVM
+## mem
+               total        used        free      shared  buff/cache   available
+Mem:            3921         357        3520           0         257        3564
+Swap:              0           0           0
+## sysctl
+net.core.somaxconn = 4096
+net.ipv4.tcp_max_syn_backlog = 256
+net.ipv4.tcp_syncookies = 1
+net.ipv4.tcp_abort_on_overflow = 0
+net.ipv4.tcp_syn_retries = 6
+net.ipv4.tcp_synack_retries = 5
+net.ipv4.tcp_tw_reuse = 2
+net.ipv4.ip_local_port_range = 32768	60999
+## pkgs
+iproute2	6.15.0-1
+python3	3.13.5-1
+sysstat	12.7.5-2
+tcpdump	4.99.5-2
+time	1.9-0.2
+## headroom
+086a41af233c9f62171865a019a4f07025f4522771275d4350796cb416fe7260  /home/lab/headroom
+headroom 0.3.1

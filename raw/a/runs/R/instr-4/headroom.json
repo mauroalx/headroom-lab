@@ -1,0 +1,1259 @@
+{
+  "schema_version": 1,
+  "id": "20261226T182230Z-d54a",
+  "tool_version": "0.3.1",
+  "created_unix_ms": 1798309350754,
+  "mode": "inspect",
+  "focus": {},
+  "host": {
+    "hostname": "hlab-a",
+    "os_pretty_name": "Debian GNU/Linux 13 (trixie)",
+    "kernel_release": "6.12.122+deb13-cloud-amd64",
+    "arch": "x86_64",
+    "boot_id": "241ff0ae-ba23-4e1c-9c1a-0ad097efb3bf",
+    "uptime_s": 3187,
+    "cpu": {
+      "model": "13th Gen Intel(R) Core(TM) i5-13500T",
+      "online": 4,
+      "sockets": 1,
+      "cores": 4,
+      "threads_per_core": 1,
+      "numa_nodes": 1
+    },
+    "mem_total_kb": 4015976,
+    "swap_total_kb": 0,
+    "virtualization": {
+      "kind": "virtual_machine",
+      "hypervisor": "kvm",
+      "container": null,
+      "evidence": [
+        "DMI: QEMU / Standard PC (Q35 + ICH9, 2009)"
+      ]
+    },
+    "cgroup_mode": "v2",
+    "systemd": true,
+    "container_sockets": []
+  },
+  "privileges": {
+    "uid": 0,
+    "euid": 0,
+    "cap_eff": 2199023255551,
+    "relevant_caps": [
+      "CAP_DAC_OVERRIDE",
+      "CAP_DAC_READ_SEARCH",
+      "CAP_NET_ADMIN",
+      "CAP_SYS_PTRACE",
+      "CAP_SYS_ADMIN"
+    ]
+  },
+  "window": {
+    "start_unix_ms": 1798309350774,
+    "end_unix_ms": 1798309380802,
+    "duration_ms": 30027,
+    "samples": 2,
+    "discontinuities": [],
+    "truncated": null
+  },
+  "findings": [
+    {
+      "rule_id": "FD-002",
+      "outcome": "structural_risk",
+      "scope": {
+        "kind": "process",
+        "pid": 15033,
+        "comm": "python3",
+        "unit": "session-48.scope"
+      },
+      "title": "python3 (pid 15033) capped at 1,024 open files",
+      "detail": "This process serves network traffic but can hold at most this many sockets and files at once. It is not necessarily saturated now; it will fail with EMFILE under a connection burst.",
+      "evidence": [
+        {
+          "label": "soft limit",
+          "value": "1,024",
+          "source": "/proc/<pid>/limits"
+        },
+        {
+          "label": "hard limit",
+          "value": "524,288",
+          "source": "/proc/<pid>/limits"
+        },
+        {
+          "label": "open descriptors now",
+          "value": "4",
+          "source": "/proc/<pid>/fd"
+        },
+        {
+          "label": "kernel per-process ceiling (fs.nr_open)",
+          "value": "1,073,741,816",
+          "source": "/proc/sys/fs/nr_open"
+        },
+        {
+          "label": "systemd DefaultLimitNOFILE (built-in)",
+          "value": "1,024:524,288",
+          "source": "systemd default"
+        }
+      ],
+      "notes": [
+        "1024 is systemd's built-in DefaultLimitNOFILE soft value; the unit does not override it."
+      ],
+      "remediation": {
+        "summary": "Raise the open-file limit of python3 to 65,536",
+        "why": "Every socket, pipe and file consumes a descriptor. When a process reaches its soft RLIMIT_NOFILE, accept() and open() fail with EMFILE: new connections are refused or reset while the process otherwise looks healthy.",
+        "side_effects": [
+          "Descriptors themselves are cheap; kernel memory grows with the sockets/files actually open, not with the limit.",
+          "Some software (select()-based code) misbehaves with descriptors above 1024; confirm the application uses poll/epoll."
+        ],
+        "actions": [
+          {
+            "kind": "app_setting",
+            "description": "python3 runs in session-48.scope, which is not a service (it was started from a login session or a transient scope). Run it as a systemd service with `LimitNOFILE=65536`, or raise the limit in the shell that launches it (`ulimit -n 65536`, up to the hard limit)."
+          }
+        ],
+        "verify": [
+          "grep 'Max open files' /proc/15033/limits"
+        ]
+      }
+    },
+    {
+      "rule_id": "FD-002",
+      "outcome": "structural_risk",
+      "scope": {
+        "kind": "process",
+        "pid": 371,
+        "comm": "systemd-resolve",
+        "unit": "systemd-resolved.service"
+      },
+      "title": "systemd-resolve (pid 371) capped at 1,024 open files",
+      "detail": "This process serves network traffic but can hold at most this many sockets and files at once. It is not necessarily saturated now; it will fail with EMFILE under a connection burst.",
+      "evidence": [
+        {
+          "label": "soft limit",
+          "value": "1,024",
+          "source": "/proc/<pid>/limits"
+        },
+        {
+          "label": "hard limit",
+          "value": "524,288",
+          "source": "/proc/<pid>/limits"
+        },
+        {
+          "label": "open descriptors now",
+          "value": "26",
+          "source": "/proc/<pid>/fd"
+        },
+        {
+          "label": "kernel per-process ceiling (fs.nr_open)",
+          "value": "1,073,741,816",
+          "source": "/proc/sys/fs/nr_open"
+        },
+        {
+          "label": "systemd DefaultLimitNOFILE (built-in)",
+          "value": "1,024:524,288",
+          "source": "systemd default"
+        },
+        {
+          "label": "systemd-resolved.service LimitNOFILE",
+          "value": "not set (inherits manager default)",
+          "source": "/usr/lib/systemd/system/systemd-resolved.service"
+        }
+      ],
+      "notes": [
+        "1024 is systemd's built-in DefaultLimitNOFILE soft value; the unit does not override it."
+      ],
+      "remediation": {
+        "summary": "Raise the open-file limit of systemd-resolve to 65,536",
+        "why": "Every socket, pipe and file consumes a descriptor. When a process reaches its soft RLIMIT_NOFILE, accept() and open() fail with EMFILE: new connections are refused or reset while the process otherwise looks healthy.",
+        "side_effects": [
+          "Descriptors themselves are cheap; kernel memory grows with the sockets/files actually open, not with the limit.",
+          "Some software (select()-based code) misbehaves with descriptors above 1024; confirm the application uses poll/epoll."
+        ],
+        "restart": "systemd-resolved.service must be restarted; active connections will be dropped",
+        "actions": [
+          {
+            "kind": "systemd_override",
+            "unit": "systemd-resolved.service",
+            "section": "Service",
+            "directives": [
+              [
+                "LimitNOFILE",
+                "65536"
+              ]
+            ]
+          }
+        ],
+        "verify": [
+          "grep 'Max open files' /proc/371/limits",
+          "systemctl show 'systemd-resolved.service' -p LimitNOFILE"
+        ]
+      }
+    },
+    {
+      "rule_id": "LOG-001",
+      "outcome": "structural_risk",
+      "scope": {
+        "kind": "mount",
+        "path": "/"
+      },
+      "title": "/: unrotated logs grow 1 B/s; full in about 157 years",
+      "detail": "These logs grow and nothing rotates them, so the filesystem will fill. When it does, writes fail across every service on it, often including the database and the logs needed to diagnose the outage.",
+      "evidence": [
+        {
+          "label": "growth during window",
+          "value": "+54 B in 30s (107 B/min)",
+          "source": "file sizes"
+        },
+        {
+          "label": "free space",
+          "value": "8.3 GiB",
+          "source": "statvfs(/)"
+        },
+        {
+          "label": "/home/lab/runs/R/instr-4/client.err (sh)",
+          "value": "0 B (+54 B in window)",
+          "source": "no rotation found"
+        },
+        {
+          "label": "/var/log/cloud-init.log",
+          "value": "190.4 KiB (+0 B in window)",
+          "source": "no rotation found"
+        },
+        {
+          "label": "/var/log/cloud-init-output.log",
+          "value": "6.7 KiB (+0 B in window)",
+          "source": "no rotation found"
+        },
+        {
+          "label": "/var/log/dpkg.log",
+          "value": "2.3 KiB (+0 B in window)",
+          "source": "no rotation found"
+        },
+        {
+          "label": "/var/log/apt/term.log",
+          "value": "2.2 KiB (+0 B in window)",
+          "source": "no rotation found"
+        },
+        {
+          "label": "/var/log/wtmp",
+          "value": "1.5 KiB (+0 B in window)",
+          "source": "no rotation found"
+        },
+        {
+          "label": "/var/log/unattended-upgrades/unattended-upgrades-shutdown.log (unattended-upgr)",
+          "value": "484 B (+0 B in window)",
+          "source": "no rotation found"
+        },
+        {
+          "label": "/var/log/apt/history.log",
+          "value": "302 B (+0 B in window)",
+          "source": "no rotation found"
+        }
+      ],
+      "notes": [
+        "Rate measured over 30s only, so the deadline is a rough estimate: log traffic varies a lot from second to second. `headroom watch --duration 1h` across a busy period gives a reliable one.",
+        "4 more unrotated log(s) on /",
+        "Rotation looked for: container log limits, 0 logrotate rule(s) (logrotate not scheduled), 16 cron/timer job(s), cron not running, and rotated copies from the last 7 days. A job that rotates a log without naming its path is not seen."
+      ],
+      "remediation": {
+        "summary": "Bound these logs: rotate them, or limit them at the source",
+        "why": "A log with no rotation grows until the filesystem is full; the observed rate shows when.",
+        "side_effects": [
+          "Rotation deletes old log data. Check retention requirements (audit, compliance, incident history) first.",
+          "copytruncate can lose lines written during the copy; services that reopen logs on a signal can use a postrotate reload instead."
+        ],
+        "actions": [
+          {
+            "kind": "logrotate",
+            "path": "/home/lab/runs/R/instr-4/client.err"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/cloud-init.log"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/cloud-init-output.log"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/dpkg.log"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/apt/term.log"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/wtmp"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/unattended-upgrades/unattended-upgrades-shutdown.log"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/apt/history.log"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/alternatives.log"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/home/lab/runs/R/instr-4/tcpdump.err"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/home/lab/runs/R/instr-4/headroom.err"
+          },
+          {
+            "kind": "logrotate",
+            "path": "/var/log/btmp"
+          }
+        ],
+        "verify": [
+          "sudo logrotate -d /etc/logrotate.d/headroom"
+        ]
+      }
+    },
+    {
+      "rule_id": "VIRT-003",
+      "outcome": "insufficient_data",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Virtual machine (kvm): some limits live on the hypervisor",
+      "evidence": [
+        {
+          "label": "detected via",
+          "value": "DMI: QEMU / Standard PC (Q35 + ICH9, 2009)",
+          "source": "DMI/CPUID/cgroup"
+        }
+      ],
+      "notes": [
+        "vCPU overcommit / CPU-ready time and CPU limits or reservations",
+        "Memory ballooning, host swapping and memory limits",
+        "Physical NIC errors, link speed and provider bandwidth/packet-rate caps",
+        "Datastore / volume IOPS and throughput caps",
+        "Host BIOS power profile and CPU frequency policy"
+      ]
+    },
+    {
+      "rule_id": "CPU-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "CPU pressure: tasks waited for CPU 0.2% of the time",
+      "evidence": [
+        {
+          "label": "psi cpu some",
+          "value": "0.2% of 30s",
+          "source": "/proc/pressure/cpu"
+        },
+        {
+          "label": "host CPU busy",
+          "value": "0%",
+          "source": "/proc/stat"
+        }
+      ]
+    },
+    {
+      "rule_id": "CPU-003",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Host CPU 0% busy over 30s",
+      "evidence": [
+        {
+          "label": "busy",
+          "value": "0.4% of 4 CPUs",
+          "source": "/proc/stat"
+        },
+        {
+          "label": "softirq share",
+          "value": "0.1%",
+          "source": "/proc/stat"
+        },
+        {
+          "label": "runnable tasks (peak)",
+          "value": "2",
+          "source": "/proc/stat procs_running"
+        }
+      ]
+    },
+    {
+      "rule_id": "FD-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "process",
+        "pid": 15033,
+        "comm": "python3",
+        "unit": "session-48.scope"
+      },
+      "title": "python3: 4 open files of 1,024 (0%)",
+      "evidence": [
+        {
+          "label": "open descriptors",
+          "value": "4",
+          "source": "/proc/<pid>/fd"
+        },
+        {
+          "label": "soft limit (Max open files)",
+          "value": "1,024",
+          "source": "/proc/<pid>/limits"
+        }
+      ]
+    },
+    {
+      "rule_id": "FD-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "process",
+        "pid": 705,
+        "comm": "sshd",
+        "unit": "ssh.service"
+      },
+      "title": "sshd: 8 open files of 1,024 (1%)",
+      "evidence": [
+        {
+          "label": "open descriptors",
+          "value": "8",
+          "source": "/proc/<pid>/fd"
+        },
+        {
+          "label": "soft limit (Max open files)",
+          "value": "1,024",
+          "source": "/proc/<pid>/limits"
+        }
+      ]
+    },
+    {
+      "rule_id": "FD-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "process",
+        "pid": 371,
+        "comm": "systemd-resolve",
+        "unit": "systemd-resolved.service"
+      },
+      "title": "systemd-resolve: 26 open files of 1,024 (3%)",
+      "evidence": [
+        {
+          "label": "open descriptors",
+          "value": "26",
+          "source": "/proc/<pid>/fd"
+        },
+        {
+          "label": "soft limit (Max open files)",
+          "value": "1,024",
+          "source": "/proc/<pid>/limits"
+        }
+      ]
+    },
+    {
+      "rule_id": "FD-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "process",
+        "pid": 705,
+        "comm": "sshd",
+        "unit": "ssh.service"
+      },
+      "title": "sshd (OpenSSH) open-file limit 1,024: not a connection cap",
+      "evidence": [
+        {
+          "label": "soft limit",
+          "value": "1,024",
+          "source": "/proc/<pid>/limits"
+        }
+      ],
+      "notes": [
+        "sshd forks a separate process per connection; each holds only a handful of descriptors (plus forwarded channels), so this limit does not cap the number of sessions."
+      ]
+    },
+    {
+      "rule_id": "FD-004",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "736 system file handles allocated (fs.file-max effectively unlimited)",
+      "evidence": [
+        {
+          "label": "fs.file-nr allocated",
+          "value": "736",
+          "source": "/proc/sys/fs/file-nr"
+        },
+        {
+          "label": "fs.file-max",
+          "value": "unlimited",
+          "source": "/proc/sys/fs/file-max"
+        }
+      ]
+    },
+    {
+      "rule_id": "IO-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "device",
+        "name": "vda"
+      },
+      "title": "vda: 1% busy, 14.3 ms/IO",
+      "evidence": [
+        {
+          "label": "utilization",
+          "value": "1%",
+          "source": "/proc/diskstats io_ticks"
+        },
+        {
+          "label": "average wait",
+          "value": "14.3 ms over 24 IOs",
+          "source": "/proc/diskstats"
+        }
+      ]
+    },
+    {
+      "rule_id": "IO-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "device",
+        "name": "vdb"
+      },
+      "title": "vdb: 0% busy, 0.0 ms/IO",
+      "evidence": [
+        {
+          "label": "utilization",
+          "value": "0%",
+          "source": "/proc/diskstats io_ticks"
+        },
+        {
+          "label": "average wait",
+          "value": "0.0 ms over 0 IOs",
+          "source": "/proc/diskstats"
+        }
+      ]
+    },
+    {
+      "rule_id": "IO-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "I/O pressure: no significant stalls",
+      "evidence": [
+        {
+          "label": "psi io some",
+          "value": "1.0%",
+          "source": "/proc/pressure/io"
+        },
+        {
+          "label": "psi io full",
+          "value": "1.0%",
+          "source": "/proc/pressure/io"
+        }
+      ]
+    },
+    {
+      "rule_id": "IO-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "device",
+        "name": "vda"
+      },
+      "title": "vda: scheduler none (rotational)",
+      "evidence": [
+        {
+          "label": "scheduler",
+          "value": "none",
+          "source": "/sys/block/<dev>/queue/scheduler"
+        },
+        {
+          "label": "rotational",
+          "value": "1",
+          "source": "/sys/block/<dev>/queue/rotational"
+        }
+      ],
+      "notes": [
+        "Virtual disk: the rotational flag reflects the emulated device; the hypervisor schedules I/O on the real storage, so `none` is appropriate in the guest."
+      ]
+    },
+    {
+      "rule_id": "IO-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "device",
+        "name": "vdb"
+      },
+      "title": "vdb: scheduler none (rotational)",
+      "evidence": [
+        {
+          "label": "scheduler",
+          "value": "none",
+          "source": "/sys/block/<dev>/queue/scheduler"
+        },
+        {
+          "label": "rotational",
+          "value": "1",
+          "source": "/sys/block/<dev>/queue/rotational"
+        }
+      ],
+      "notes": [
+        "Virtual disk: the rotational flag reflects the emulated device; the hypervisor schedules I/O on the real storage, so `none` is appropriate in the guest."
+      ]
+    },
+    {
+      "rule_id": "IO-003",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "2 data filesystems use relatime/noatime"
+    },
+    {
+      "rule_id": "IO-004",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "mount",
+        "path": "/"
+      },
+      "title": "/: 10% space used",
+      "evidence": [
+        {
+          "label": "space",
+          "value": "10% used, 8.3 GiB free",
+          "source": "statvfs"
+        },
+        {
+          "label": "inodes",
+          "value": "4% used, 620,831 free",
+          "source": "statvfs"
+        }
+      ]
+    },
+    {
+      "rule_id": "IO-004",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "mount",
+        "path": "/boot/efi"
+      },
+      "title": "/boot/efi: 7% space used",
+      "evidence": [
+        {
+          "label": "space",
+          "value": "7% used, 114.8 MiB free",
+          "source": "statvfs"
+        },
+        {
+          "label": "inodes",
+          "value": "not reported",
+          "source": "statvfs"
+        }
+      ]
+    },
+    {
+      "rule_id": "IO-005",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No filesystem fills within 24 hours",
+      "evidence": [
+        {
+          "label": "filesystems measured",
+          "value": "2",
+          "source": "statvfs"
+        }
+      ]
+    },
+    {
+      "rule_id": "LOG-003",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Journal limits fit the filesystem",
+      "evidence": [
+        {
+          "label": "journal size",
+          "value": "16.0 MiB",
+          "source": "/var/log/journal"
+        },
+        {
+          "label": "SystemMaxUse",
+          "value": "default",
+          "source": "journald.conf"
+        },
+        {
+          "label": "free space",
+          "value": "8.3 GiB",
+          "source": "statvfs"
+        }
+      ]
+    },
+    {
+      "rule_id": "LOG-004",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No significant deleted files held open",
+      "evidence": [
+        {
+          "label": "deleted files held",
+          "value": "0 (0 B)",
+          "source": "/proc/<pid>/fd"
+        }
+      ]
+    },
+    {
+      "rule_id": "MEM-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Memory: no pressure observed",
+      "evidence": [
+        {
+          "label": "swap-in",
+          "value": "+0 pages (0.0/s)",
+          "source": "/proc/vmstat pswpin"
+        },
+        {
+          "label": "swap-out",
+          "value": "+0 pages",
+          "source": "/proc/vmstat pswpout"
+        },
+        {
+          "label": "direct reclaim stalls",
+          "value": "+0",
+          "source": "/proc/vmstat allocstall_*"
+        },
+        {
+          "label": "major faults",
+          "value": "+0",
+          "source": "/proc/vmstat pgmajfault"
+        },
+        {
+          "label": "psi memory some",
+          "value": "0.0%",
+          "source": "/proc/pressure/memory"
+        },
+        {
+          "label": "MemAvailable (min)",
+          "value": "3.5 GiB",
+          "source": "/proc/meminfo"
+        },
+        {
+          "label": "vm.swappiness",
+          "value": "60",
+          "source": "/proc/sys/vm/swappiness"
+        }
+      ]
+    },
+    {
+      "rule_id": "MEM-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No OOM kills during the window",
+      "evidence": [
+        {
+          "label": "oom_kill",
+          "value": "+0",
+          "source": "/proc/vmstat"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "TCP listen queues: 0 drops observed over 30s",
+      "evidence": [
+        {
+          "label": "ListenOverflows delta",
+          "value": "0",
+          "source": "/proc/net/netstat"
+        },
+        {
+          "label": "net.core.somaxconn",
+          "value": "4,096",
+          "source": "/proc/sys/net/core/somaxconn"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "listener",
+        "proto": "tcp6",
+        "addr": "::",
+        "port": 22,
+        "owner": "sshd pid 705"
+      },
+      "title": "tcp6 [::]:22 backlog 128 (queue 0)",
+      "evidence": [
+        {
+          "label": "accept queue now (Recv-Q)",
+          "value": "0",
+          "source": "inet_diag"
+        },
+        {
+          "label": "effective backlog (Send-Q)",
+          "value": "128",
+          "source": "inet_diag"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "listener",
+        "proto": "tcp6",
+        "addr": "::",
+        "port": 5355,
+        "owner": "systemd-resolve pid 371"
+      },
+      "title": "tcp6 [::]:5355 backlog 4096 (queue 0)",
+      "evidence": [
+        {
+          "label": "accept queue now (Recv-Q)",
+          "value": "0",
+          "source": "inet_diag"
+        },
+        {
+          "label": "effective backlog (Send-Q)",
+          "value": "4,096",
+          "source": "inet_diag"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "listener",
+        "proto": "tcp",
+        "addr": "0.0.0.0",
+        "port": 22,
+        "owner": "sshd pid 705"
+      },
+      "title": "tcp 0.0.0.0:22 backlog 128 (queue 0)",
+      "evidence": [
+        {
+          "label": "accept queue now (Recv-Q)",
+          "value": "0",
+          "source": "inet_diag"
+        },
+        {
+          "label": "effective backlog (Send-Q)",
+          "value": "128",
+          "source": "inet_diag"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "listener",
+        "proto": "tcp",
+        "addr": "0.0.0.0",
+        "port": 5355,
+        "owner": "systemd-resolve pid 371"
+      },
+      "title": "tcp 0.0.0.0:5355 backlog 4096 (queue 0)",
+      "evidence": [
+        {
+          "label": "accept queue now (Recv-Q)",
+          "value": "0",
+          "source": "inet_diag"
+        },
+        {
+          "label": "effective backlog (Send-Q)",
+          "value": "4,096",
+          "source": "inet_diag"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "listener",
+        "proto": "tcp",
+        "addr": "127.0.0.1",
+        "port": 8080,
+        "owner": "python3 pid 15033"
+      },
+      "title": "tcp 127.0.0.1:8080 backlog 4096 (queue 0)",
+      "evidence": [
+        {
+          "label": "accept queue now (Recv-Q)",
+          "value": "0",
+          "source": "inet_diag"
+        },
+        {
+          "label": "effective backlog (Send-Q)",
+          "value": "4,096",
+          "source": "inet_diag"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "listener",
+        "proto": "tcp",
+        "addr": "127.0.0.53",
+        "port": 53,
+        "owner": "systemd-resolve pid 371"
+      },
+      "title": "tcp 127.0.0.53:53 backlog 4096 (queue 0)",
+      "evidence": [
+        {
+          "label": "accept queue now (Recv-Q)",
+          "value": "0",
+          "source": "inet_diag"
+        },
+        {
+          "label": "effective backlog (Send-Q)",
+          "value": "4,096",
+          "source": "inet_diag"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "listener",
+        "proto": "tcp",
+        "addr": "127.0.0.54",
+        "port": 53,
+        "owner": "systemd-resolve pid 371"
+      },
+      "title": "tcp 127.0.0.54:53 backlog 4096 (queue 0)",
+      "evidence": [
+        {
+          "label": "accept queue now (Recv-Q)",
+          "value": "0",
+          "source": "inet_diag"
+        },
+        {
+          "label": "effective backlog (Send-Q)",
+          "value": "4,096",
+          "source": "inet_diag"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-003",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "SYN queue: no overflow observed",
+      "evidence": [
+        {
+          "label": "TCPReqQFullDrop",
+          "value": "+0",
+          "source": "/proc/net/netstat"
+        },
+        {
+          "label": "TCPReqQFullDoCookies",
+          "value": "+0",
+          "source": "/proc/net/netstat"
+        },
+        {
+          "label": "net.ipv4.tcp_max_syn_backlog",
+          "value": "256",
+          "source": "/proc/sys/net/ipv4/tcp_max_syn_backlog"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-005",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Ephemeral ports: busiest destination uses 1% of 28,232 ports",
+      "evidence": [
+        {
+          "label": "ip_local_port_range",
+          "value": "32768-60999 (28,232 ports)",
+          "source": "/proc/sys/net/ipv4/ip_local_port_range"
+        },
+        {
+          "label": "TIME_WAIT sockets",
+          "value": "10,934",
+          "source": "inet_diag"
+        },
+        {
+          "label": "local ports in ephemeral range",
+          "value": "421",
+          "source": "inet_diag"
+        },
+        {
+          "label": "net.ipv4.tcp_tw_reuse",
+          "value": "2",
+          "source": "/proc/sys/net/ipv4/tcp_tw_reuse"
+        }
+      ]
+    },
+    {
+      "rule_id": "NET-006",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "TCP socket memory: no pressure observed",
+      "evidence": [
+        {
+          "label": "TCPMemoryPressures",
+          "value": "+0",
+          "source": "/proc/net/netstat"
+        },
+        {
+          "label": "TCPAbortOnMemory",
+          "value": "+0",
+          "source": "/proc/net/netstat"
+        },
+        {
+          "label": "TCP pages in use",
+          "value": "256",
+          "source": "/proc/net/sockstat"
+        }
+      ]
+    },
+    {
+      "rule_id": "NIC-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Softnet: no backlog drops",
+      "evidence": [
+        {
+          "label": "dropped",
+          "value": "+0",
+          "source": "/proc/net/softnet_stat"
+        },
+        {
+          "label": "time_squeeze",
+          "value": "+0",
+          "source": "/proc/net/softnet_stat"
+        },
+        {
+          "label": "packets processed",
+          "value": "+4,133 (138/s)",
+          "source": "/proc/net/softnet_stat"
+        },
+        {
+          "label": "net.core.netdev_max_backlog",
+          "value": "1,000",
+          "source": "/proc/sys/net/core/netdev_max_backlog"
+        }
+      ]
+    },
+    {
+      "rule_id": "NIC-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "NET_RX spread: busiest CPU handles 60% (86.2/s)",
+      "evidence": [
+        {
+          "label": "NET_RX softirqs",
+          "value": "+2,588 (86.2/s)",
+          "source": "/proc/softirqs"
+        },
+        {
+          "label": "busiest CPU",
+          "value": "cpu2: 60%",
+          "source": "/proc/softirqs"
+        },
+        {
+          "label": "enp0s2 queues",
+          "value": "rx 1 / tx 1 (virtio_net)",
+          "source": "/sys/class/net"
+        }
+      ]
+    },
+    {
+      "rule_id": "NIC-003",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "interface",
+        "name": "enp0s2"
+      },
+      "title": "enp0s2: no drops or errors",
+      "evidence": [
+        {
+          "label": "rx_packets",
+          "value": "+0",
+          "source": "/proc/net/dev"
+        }
+      ],
+      "notes": [
+        "Physical-layer counters (CRC, FEC, link flaps) of the host NIC are not visible from this guest; check them on the hypervisor."
+      ]
+    },
+    {
+      "rule_id": "NIC-004",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "interface",
+        "name": "enp0s2"
+      },
+      "title": "enp0s2 uses virtio_net",
+      "evidence": [
+        {
+          "label": "driver",
+          "value": "virtio_net",
+          "source": "/sys/class/net/<if>/device/driver"
+        }
+      ]
+    },
+    {
+      "rule_id": "VIRT-001",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Hypervisor steal 0.1%",
+      "evidence": [
+        {
+          "label": "steal",
+          "value": "0.1% of CPU time",
+          "source": "/proc/stat"
+        }
+      ]
+    },
+    {
+      "rule_id": "VIRT-002",
+      "outcome": "healthy",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "Clocksource kvm-clock",
+      "evidence": [
+        {
+          "label": "current_clocksource",
+          "value": "kvm-clock",
+          "source": "/sys/devices/system/clocksource/clocksource0/current_clocksource"
+        }
+      ]
+    },
+    {
+      "rule_id": "CONTAINER-001",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No Docker/Podman socket found"
+    },
+    {
+      "rule_id": "CPU-001",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No cgroup has a CPU quota"
+    },
+    {
+      "rule_id": "CPU-004",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "CPU frequency scaling not exposed to this OS",
+      "notes": [
+        "In a VM, CPU frequency and power policy are controlled by the hypervisor host (check its BIOS power profile and host governor)."
+      ]
+    },
+    {
+      "rule_id": "FD-003",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No limits.conf nofile entries affecting services"
+    },
+    {
+      "rule_id": "LOG-002",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No logrotate configuration"
+    },
+    {
+      "rule_id": "LOG-005",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No log is covered by a logrotate rule"
+    },
+    {
+      "rule_id": "MEM-003",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No finite cgroup memory limits"
+    },
+    {
+      "rule_id": "MEM-004",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No fork-snapshot workload (Redis) detected"
+    },
+    {
+      "rule_id": "MEM-005",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "THP enabled=always; no THP-sensitive database detected"
+    },
+    {
+      "rule_id": "MEM-006",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "No mmap-heavy engine detected"
+    },
+    {
+      "rule_id": "NET-004",
+      "outcome": "not_applicable",
+      "scope": {
+        "kind": "host"
+      },
+      "title": "nf_conntrack not loaded"
+    }
+  ],
+  "coverage_gaps": [],
+  "overhead": {
+    "cpu_time_ms": 29,
+    "wall_ms": 30051,
+    "rss_kb": 3932,
+    "peak_rss_kb": 3968,
+    "storage_bytes": 22107
+  },
+  "redacted": false
+}

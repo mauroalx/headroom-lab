@@ -1,0 +1,3 @@
+{"cond":"R","rep":2,"mode":"instr","rate":300,"burst":1,"duration_s":60,
+ "accept_delay_s":0,"somaxconn":4096,"backlog":4096,"timeout_s":10,
+ "start_utc":"2026-12-26T18:10:33Z"}

@@ -1,0 +1,13 @@
+scenario,condition,run,cpu_quota,arrival_rate_per_s,load_duration_s,work_ms_per_request,workers,attempts,served_10s,banner_timeout,connect_timeout,other_failures,served_1s_pct,p50_ms,p90_ms,p99_ms,window_periods,window_throttled,window_thr_pct,window_cg_cpus,window_vm_busy_pct,window_host_psi_some_pct,window_cg_psi_some_pct,hr_mode,hr_window_s,hr_window_start_s,hr_window_end_s,hr_samples,cpu001_unit,cpu002,cpu003
+C,C0,instr-1,none,100,40,5,2,4000,4000,0,0,0,100.0,5.73,6.12,6.91,0,0,,0.51,16.1,0.1,0.0,inspect,20.0,13.4,33.4,2,no finding for unit,healthy,healthy
+C,C0,instr-2,none,100,40,5,2,4000,4000,0,0,0,100.0,5.78,6.2,7.58,0,0,,0.51,15.2,0.2,0.0,inspect,20.0,13.3,33.3,2,no finding for unit,healthy,healthy
+C,C0,instr-3,none,100,40,5,2,4000,4000,0,0,0,100.0,5.82,6.24,6.44,0,0,,0.51,13.2,0.1,0.0,inspect,20.0,13.0,33.1,2,no finding for unit,healthy,healthy
+C,C1,instr-1,-p CPUQuota=60%,100,40,5,2,4000,4000,0,0,0,100.0,5.69,6.13,7.17,204,0,0.0,0.51,15.2,0.0,0.0,inspect,20.0,13.2,33.3,2,healthy,healthy,healthy
+C,C1,instr-2,-p CPUQuota=60%,100,40,5,2,4000,4000,0,0,0,100.0,5.82,6.2,6.76,202,0,0.0,0.51,12.2,0.2,0.0,inspect,20.0,13.1,33.1,2,healthy,healthy,healthy
+C,C1,instr-3,-p CPUQuota=60%,100,40,5,2,4000,4000,0,0,0,100.0,5.7,6.19,6.32,202,0,0.0,0.5,14.7,0.2,0.0,inspect,20.0,13.1,33.1,2,healthy,healthy,healthy
+C,C2,instr-1,-p CPUQuota=30%,100,40,5,2,4000,1457,2543,0,0,3.67,inf,inf,inf,202,202,100.0,0.3,8.7,84.2,85.0,inspect,20.0,13.0,33.1,2,confirmed_issue,confirmed_issue,healthy
+C,C2,instr-2,-p CPUQuota=30%,100,40,5,2,4000,1436,2564,0,0,3.85,inf,inf,inf,203,203,100.0,0.3,9.3,83.3,85.0,inspect,20.0,13.2,33.2,2,confirmed_issue,confirmed_issue,healthy
+C,C2,instr-3,-p CPUQuota=30%,100,40,5,2,4000,1432,2568,0,0,3.75,inf,inf,inf,201,201,100.0,0.3,7.7,83.6,85.0,inspect,20.0,13.1,33.1,2,confirmed_issue,confirmed_issue,healthy
+C,R,instr-1,-p CPUQuota=200%,100,40,5,2,4000,4000,0,0,0,100.0,5.78,6.2,7.5,201,0,0.0,0.51,14.9,0.1,0.0,inspect,20.0,13.1,33.1,2,healthy,healthy,healthy
+C,R,instr-2,-p CPUQuota=200%,100,40,5,2,4000,4000,0,0,0,100.0,5.74,6.14,6.85,203,0,0.0,0.51,12.2,0.1,0.0,inspect,20.0,13.1,33.1,2,healthy,healthy,healthy
+C,R,instr-3,-p CPUQuota=200%,100,40,5,2,4000,4000,0,0,0,100.0,5.7,6.17,7.26,201,0,0.0,0.51,11.5,0.2,0.0,inspect,20.0,13.0,33.1,2,healthy,healthy,healthy

@@ -1,0 +1,2 @@
+{"cond":"C0","rep":0,"unit":"hlab-cpu-C0-0","quota_property":"","rate":100,"duration_s":40,
+ "work_ms":5,"workers":2,"hr_window_s":20,"hr_delay_s":12,"start_utc":"2026-12-26T19:19:11Z"}

@@ -1,0 +1,2 @@
+LimitNOFILE=524288
+LimitNOFILESoft=1024

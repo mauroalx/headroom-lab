@@ -1,0 +1,31 @@
+2026-12-26T19:06:31Z rep=1 order=B2 B1 B1i
+2026-12-26T19:06:31Z host_io_psi some avg10=60.22 avg60=61.77 avg300=46.12 total=10751822832 mem_avail_mib=9757
+done B2 instr-1
+2026-12-26T19:07:19Z ok B2 1
+2026-12-26T19:07:22Z host_io_psi some avg10=2.87 avg60=30.65 avg300=40.17 total=10756140830 mem_avail_mib=9799
+done B1 instr-1
+2026-12-26T19:08:10Z ok B1 1
+2026-12-26T19:08:13Z host_io_psi some avg10=0.10 avg60=13.11 avg300=33.67 total=10756487394 mem_avail_mib=9885
+done B1i instr-1
+2026-12-26T19:09:00Z ok B1i 1
+2026-12-26T19:09:03Z rep=2 order=B2 B1 B1i
+2026-12-26T19:09:03Z host_io_psi some avg10=0.47 avg60=5.90 avg300=28.41 total=10756767179 mem_avail_mib=9906
+done B2 instr-2
+2026-12-26T19:09:51Z ok B2 2
+2026-12-26T19:09:54Z host_io_psi some avg10=0.06 avg60=2.63 avg300=23.95 total=10756924066 mem_avail_mib=9915
+done B1 instr-2
+2026-12-26T19:10:42Z ok B1 2
+2026-12-26T19:10:45Z host_io_psi some avg10=1.68 avg60=2.32 avg300=20.36 total=10758047283 mem_avail_mib=9789
+done B1i instr-2
+2026-12-26T19:11:32Z ok B1i 2
+2026-12-26T19:11:35Z rep=3 order=B2 B1i B1
+2026-12-26T19:11:35Z host_io_psi some avg10=37.18 avg60=13.60 avg300=20.13 total=10767687231 mem_avail_mib=9699
+done B2 instr-3
+2026-12-26T19:13:24Z ok B2 3
+2026-12-26T19:13:27Z host_io_psi some avg10=54.99 avg60=52.16 avg300=33.06 total=10836242957 mem_avail_mib=9452
+done B1i instr-3
+2026-12-26T19:14:14Z ok B1i 3
+2026-12-26T19:14:17Z host_io_psi some avg10=1.83 avg60=29.37 avg300=30.26 total=10844456354 mem_avail_mib=9624
+done B1 instr-3
+2026-12-26T19:15:05Z ok B1 3
+2026-12-26T19:15:08Z campaign finished

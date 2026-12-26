@@ -1,0 +1,3 @@
+{"cond":"A2","rep":3,"mode":"clean","rate":80,"burst":80,"duration_s":60,
+ "accept_delay_s":0.01,"somaxconn":4096,"backlog":64,"timeout_s":10,
+ "start_utc":"2026-12-26T17:43:14Z"}

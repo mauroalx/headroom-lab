@@ -1,0 +1,5 @@
+## host
+7.0.0-48-generic
+powersave
+QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.3)
+qemu: -cpu host -machine q35 -m 4096 -smp 4 (1 socket, 4 cores); vCPU0-3 pinned to host CPUs 4-7 (P-cores, 2 cores x 2 threads); user scope MemoryMax=4864M MemorySwapMax=0
