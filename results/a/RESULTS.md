@@ -192,3 +192,10 @@ the last sample: A3 shows ":8080 accept queue 100% full" (peak 4,097 of
 4,096) with "accept queue now (Recv-Q): 2,978". Both are correct values,
 but the title and its evidence describe different instants. Recorded; no
 issue filed.
+
+## Note on CPU figures (closing review)
+
+The CPU row in the clean-run table comes from analyze.py; the chart data
+(results/charts/runs_a.csv, vm_cpu_busy_pct) uses the mean of mpstat
+"all" busy (100 - %idle) per run. Medians from the CSV: A0 1.05, A1 1.12,
+A2 0.59, A3 0.96, R 1.93 %. The article uses the CSV values.

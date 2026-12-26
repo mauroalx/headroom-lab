@@ -1,10 +1,11 @@
-scenario,condition,run,unit_limit_property,load,nofile_soft,nofile_hard,limits_conf_nofile,server_accepted,accept_emfile_count,attempts,served_10s,banner_timeout,connect_timeout,max_fds_1hz,max_recvq_1hz,hr_mode,hr_window_s,hr_window_start_s,hr_window_end_s,hr_samples,fd001_test_process,fd002_test_process,fd003_test_process
-B,B1,instr-1,none,1500 held connections at 100/s,1024,524288,65536,1019,695,1500,1019,481,0,1024,481,inspect,10.0,21.3,31.3,2,confirmed_issue,structural_risk,structural_risk
-B,B1,instr-2,none,1500 held connections at 100/s,1024,524288,65536,1019,695,1500,1019,481,0,1024,481,inspect,10.0,21.2,31.3,2,confirmed_issue,structural_risk,structural_risk
-B,B1,instr-3,none,1500 held connections at 100/s,1024,524288,65536,1019,696,1500,1019,481,0,1024,481,inspect,10.0,21.2,31.2,2,confirmed_issue,structural_risk,structural_risk
-B,B1i,instr-1,none,none,1024,524288,65536,0,0,,,,,5,0,inspect,10.0,21.3,31.3,2,healthy,structural_risk,structural_risk
-B,B1i,instr-2,none,none,1024,524288,65536,0,0,,,,,5,0,inspect,10.0,21.2,31.3,2,healthy,structural_risk,structural_risk
-B,B1i,instr-3,none,none,1024,524288,65536,0,0,,,,,5,0,inspect,10.0,21.4,31.4,2,healthy,structural_risk,structural_risk
-B,B2,instr-1,-p LimitNOFILE=65536,1500 held connections at 100/s,65536,65536,65536,1500,0,1500,1500,0,0,1505,0,inspect,10.0,21.4,31.4,2,healthy,healthy,no finding
-B,B2,instr-2,-p LimitNOFILE=65536,1500 held connections at 100/s,65536,65536,65536,1500,0,1500,1500,0,0,1505,1,inspect,10.0,21.2,31.2,2,healthy,healthy,no finding
-B,B2,instr-3,-p LimitNOFILE=65536,1500 held connections at 100/s,65536,65536,65536,1500,0,1500,1500,0,0,1505,0,inspect,10.0,76.6,86.6,2,healthy,healthy,no finding
+scenario,condition,run,unit_limit_property,load,nofile_soft,nofile_hard,limits_conf_nofile,server_accepted,accept_emfile_count,attempts,served_10s,banner_timeout,connect_timeout,max_fds_1hz,max_recvq_1hz,hr_mode,hr_window_s,hr_window_start_s,hr_window_end_s,hr_samples,fd001_test_process,fd002_test_process,fd003_test_process,valid_for_scoring,invalid_reason
+B,B1,instr-1,none,1500 held connections at 100/s,1024,524288,65536,1019,695,1500,1019,481,0,1024,481,inspect,10.0,21.3,31.3,2,confirmed_issue,structural_risk,structural_risk,yes,
+B,B1,instr-2,none,1500 held connections at 100/s,1024,524288,65536,1019,695,1500,1019,481,0,1024,481,inspect,10.0,21.2,31.3,2,confirmed_issue,structural_risk,structural_risk,yes,
+B,B1,instr-3,none,1500 held connections at 100/s,1024,524288,65536,1019,696,1500,1019,481,0,1024,481,inspect,10.0,21.2,31.2,2,confirmed_issue,structural_risk,structural_risk,yes,
+B,B1i,instr-1,none,none,1024,524288,65536,0,0,,,,,5,0,inspect,10.0,21.3,31.3,2,healthy,structural_risk,structural_risk,yes,
+B,B1i,instr-2,none,none,1024,524288,65536,0,0,,,,,5,0,inspect,10.0,21.2,31.3,2,healthy,structural_risk,structural_risk,yes,
+B,B1i,instr-3,none,none,1024,524288,65536,0,0,,,,,5,0,inspect,10.0,21.4,31.4,2,healthy,structural_risk,structural_risk,yes,
+B,B2,instr-1,-p LimitNOFILE=65536,1500 held connections at 100/s,65536,65536,65536,1500,0,1500,1500,0,0,1505,0,inspect,10.0,21.4,31.4,2,healthy,healthy,no finding,yes,
+B,B2,instr-13,-p LimitNOFILE=65536,1500 held connections at 100/s,65536,65536,65536,1500,0,1500,1500,0,0,1505,0,inspect,10.0,21.0,32.0,2,healthy,healthy,no finding,yes,
+B,B2,instr-2,-p LimitNOFILE=65536,1500 held connections at 100/s,65536,65536,65536,1500,0,1500,1500,0,0,1505,1,inspect,10.0,21.2,31.2,2,healthy,healthy,no finding,yes,
+B,B2,instr-3,-p LimitNOFILE=65536,1500 held connections at 100/s,65536,65536,65536,1500,0,1500,1500,0,0,1505,0,inspect,10.0,76.6,86.6,2,healthy,healthy,no finding,no,headroom window +76.6..+86.6 s started after the clients closed their connections (~+46 s); server still held the descriptors; rerun as instr-13

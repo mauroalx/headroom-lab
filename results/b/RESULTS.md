@@ -3,7 +3,7 @@
 Design and pre-registered answers: methodology/scenario-b.md. Raw data:
 raw/scenario-b (143 files; per-file sha256 identical VM vs host; an earlier
 whole-manifest mismatch was only locale-dependent sort order, equal with
-LC_ALL=C). 9/9 runs completed, no failures, 3 per condition, shuffled
+LC_ALL=C). 9/9 runs completed, no failures, 3 per condition (plus one rerun, see below), shuffled
 order per repetition (seed 2000+rep).
 
 ## Measured (identical across the 3 repetitions)
@@ -51,13 +51,21 @@ FD-002/FD-003 also flagged sshd and systemd-resolve, which do run with
 soft 1024 while limits.conf says 65536 (true statements about those
 services in this VM).
 
-## Affected run (kept, valid)
+## Excluded run and rerun (closing review, 2026-12-26)
 
-B2-3: the headroom window started at +77 s instead of +21 s (host disk
-pressure, PSI some avg10 37-55 % at the time, as in scenario A). The
-server still held all 1,505 descriptors during that window (1 Hz count),
-so the measured condition was present and the verdict is valid; flagged
-here for transparency.
+B2-3 was first recorded as "affected, valid". On review it is **excluded
+from scoring**: its headroom window (+76.6..+86.6 s, delayed by host disk
+pressure) started after the clients had closed their connections (the
+client holds them until +45 s after its start, ~+46 s server time). The
+server still held all 1,505 descriptors (CLOSE_WAIT on its side), but the
+condition under test, 1,500 open connections, was no longer present. Its
+verdict (healthy) is kept in the data, marked invalid.
+
+Rerun B2-13 (same VM, host I/O pressure 0.7 %): window +21.0..+32.0 s,
+during the hold; 1,500/1,500 served, 0 EMFILE, soft/hard 65,536, peak 1,505
+descriptors; FD-001 healthy ("1,505 open files of 65,536 (2%)"), FD-002
+healthy, no FD-003 finding for the process. Matches the expected answer.
+B is scored on 9 valid runs: B1 x3, B1i x3, B2 x3 (1, 2, 13).
 
 ## Note on the campaign log
 

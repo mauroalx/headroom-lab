@@ -104,6 +104,13 @@ for d in sorted(glob.glob(raw + "/b/runs-b/*/*")):
     for rid in ("FD-001", "FD-002", "FD-003"):
         o = {x["outcome"] for x in h["findings"] if x["rule_id"] == rid and "python3" in x["title"]}
         r[rid.lower().replace("-", "") + "_test_process"] = ";".join(sorted(o)) or "no finding"
+    if (cond, run) == ("B2", "instr-3"):
+        r["valid_for_scoring"] = "no"
+        r["invalid_reason"] = ("headroom window +76.6..+86.6 s started after the clients closed their "
+                               "connections (~+46 s); server still held the descriptors; rerun as instr-13")
+    else:
+        r["valid_for_scoring"] = "yes"
+        r["invalid_reason"] = ""
     rows.append(r)
 with open(out + "/runs_b.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

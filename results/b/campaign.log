@@ -29,3 +29,4 @@ done B1i instr-3
 done B1 instr-3
 2026-12-26T19:15:05Z ok B1 3
 2026-12-26T19:15:08Z campaign finished
+2026-12-26T19:48:54Z rerun B2 13 (replaces invalid B2-3: headroom window +76.6..+86.6 s, after clients closed at ~+46 s)

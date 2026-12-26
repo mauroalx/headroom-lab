@@ -79,11 +79,12 @@ python3 -I scripts/export_charts.py raw /tmp/charts && diff -r /tmp/charts resul
 Absolute latencies depend on the machine; the mechanisms and Headroom's
 verdicts are what the experiments test.
 
-## Integrity
+## Integrity and sanitization
 
-`SHA256SUMS` lists every file in this repository.
+`SHA256SUMS` lists every file in this repository except itself.
+`SANITIZATION.md` records what was excluded and the checks run before release.
 
 ## License
 
 Code: Apache License 2.0 (`LICENSE`), as Headroom. Data and text under
-`raw/`, `results/` and `methodology/`: CC BY 4.0.
+`raw/`, `results/` and `methodology/`: CC BY 4.0 (`LICENSE-DATA`).
